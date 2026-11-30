@@ -145,6 +145,12 @@ p{margin:0 0 1.1em}
 /* ---------- Page hero (inner pages) ---------- */
 .phero{position:relative;background:var(--bluestone-deep);color:var(--paper);overflow:hidden;
   padding:clamp(150px,22vh,240px) 0 clamp(60px,9vh,110px);
+  /* Without this the banner is only as tall as its headline, so the three
+     case study pages ran 558, 617 and 656px and read as different
+     templates. 660 clears the longest of their headlines, so all three now
+     match. The marketing pages carry more intro copy and stay taller.
+     The min() keeps it off the whole fold on a short window. */
+  display:flex;align-items:flex-end;min-height:min(660px,86vh);
   /* A floor under the ombré. Inner-page headlines run large and long enough to
      reach the lit end of the gradient, and some hero photographs are bright
      exactly there. Light enough that the right of the frame still reads as a
@@ -341,6 +347,9 @@ form .btn{justify-content:center;margin-top:10px;font-family:var(--label-font)}
 .cs-gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.5vw,32px)}
 .cs-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .cs-gallery .wide{grid-column:1/-1;aspect-ratio:21/9}
+/* Portrait frames stay portrait — forcing a 4:3 crop on them throws away
+   most of the picture. Paired in a row so the two match each other. */
+.cs-gallery .tall{aspect-ratio:3/4}
 
 /* ---------- Landing pages (ads) ---------- */
 .lp-nav{padding:20px 0;border-bottom:1px solid var(--rule);background:var(--paper)}
