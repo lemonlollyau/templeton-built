@@ -28,6 +28,7 @@
 
 const { logEnquiry } = require('./_log.js');
 const { tokenProblem, spamReasons } = require('./_spam.js');
+const { bookingFor, internalSubject, sendConfirmation } = require('./_booking.js');
 
 const PHONE = '1800 955 111';
 const FALLBACK_EMAIL = 'info@templetonbuilt.com.au';
@@ -241,8 +242,10 @@ module.exports = async function handler(req, res) {
     timeZone: 'Australia/Adelaide', dateStyle: 'full', timeStyle: 'short',
   });
 
+  const booking = bookingFor(source, fields);
+
   const text = [
-    'New Website Enquiry',
+    booking ? `New Show Home Booking — ${booking.when.both}` : 'New Website Enquiry',
     '',
     ...lines,
     '',
@@ -280,7 +283,7 @@ module.exports = async function handler(req, res) {
         to,
         ...(cc.length ? { cc } : {}),
         reply_to: email,
-        subject: `New Website Enquiry — ${who}`,
+        subject: booking ? internalSubject(booking, who) : `New Website Enquiry — ${who}`,
         text,
       }),
     });
@@ -294,6 +297,15 @@ module.exports = async function handler(req, res) {
     console.error('Enquiry send failed', err);
     return errorPage(res, 502, "Your enquiry didn't send.",
       "We couldn't reach our mail service just then.");
+  }
+
+  // A show home booking also gets a confirmation to the visitor, with the
+  // address and a calendar file. Replies go to whoever receives the booking.
+  if (booking) {
+    await sendConfirmation({
+      booking, fields, email, who,
+      apiKey: RESEND_API_KEY, from: ENQUIRY_FROM, replyTo: to,
+    });
   }
 
   // The enquiry is delivered; now record it. Awaited, because the function

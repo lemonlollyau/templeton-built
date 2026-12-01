@@ -113,10 +113,10 @@
   // so nobody is invited to an event that already happened. The build also
   // leaves the markup off pages where it would interrupt a conversion.
   (function () {
-    var ENDS = Date.parse('2026-12-05T18:00:00+10:30');
-    // Keys carry the dates so a dismissal of the old 20-21 Nov dates doesn't hide the new ones.
-    var DONE = 'tb-openday-0405-done';     // dismissed, or already engaged
-    var SEEN = 'tb-openday-0405-seen';     // shown once this visit
+    var ENDS = Date.parse('2026-12-19T16:00:00+10:30');
+    // Keys are versioned per offer, so a dismissal of the walk-in dates doesn't hide the booking one.
+    var DONE = 'tb-openday-book-done';     // dismissed, or already engaged
+    var SEEN = 'tb-openday-book-seen';     // shown once this visit
 
     // Storage can throw in private windows; a promotion must never be the
     // reason a page breaks.

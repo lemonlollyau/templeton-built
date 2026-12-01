@@ -1,21 +1,21 @@
 {
   "slug": "open-day-confirmed",
-  "title": "Request received | Hills Show Home Open Days | Templeton Built",
-  "description": "Your viewing request for the Templeton Built Hills show home, Friday 4 and Saturday 5 December.",
+  "title": "You're booked in | Hills Show Home | Templeton Built",
+  "description": "Your visit to the Templeton Built Hills show home is booked.",
   "canonical": "https://templetonbuilt.com.au/open-day-confirmed",
   "robots": "noindex, nofollow",
   "og": {
     "locale": "en_AU",
     "type": "website",
-    "title": "Request received | Templeton Built Open Days",
-    "description": "Hills show home open days, Friday 4 and Saturday 5 December.",
+    "title": "You're booked in | Templeton Built Hills Show Home",
+    "description": "Hills show home visits, Fridays and Saturdays until Christmas.",
     "url": "https://templetonbuilt.com.au/open-day-confirmed",
     "site_name": "Templeton Built"
   },
   "twitter": {
     "card": "summary_large_image",
-    "title": "Request received | Templeton Built Open Days",
-    "description": "Hills show home open days, Friday 4 and Saturday 5 December."
+    "title": "You're booked in | Templeton Built Hills Show Home",
+    "description": "Hills show home visits, Fridays and Saturdays until Christmas."
   },
   "schema": [],
   "is_article": false,

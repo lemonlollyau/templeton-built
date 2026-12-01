@@ -90,7 +90,7 @@ FOOT_TOP = (
 
 
 # ── Open day promotion ────────────────────────────────────────────────────
-# A dated promotion for the 4–5 December open house (walk-in, no booking). site.js removes it after
+# A dated promotion for show home visits by booking (Fridays and Saturdays to 19 Dec). site.js removes it after
 # the event, so it cannot outlive the thing it advertises; deleting PROMO
 # below (or emptying PROMO_SKIP) is the manual off switch.
 #
@@ -109,12 +109,12 @@ PROMO = (
     '<div class="promo-img"><img src="/wp-content/uploads/2026/11/hills-show-home-front.jpg"'
     ' alt="" loading="lazy" decoding="async"></div>'
     '<div class="promo-body">'
-    '<span class="label">Open house &middot; Adelaide Hills</span>'
+    '<span class="label">Show home &middot; Adelaide Hills</span>'
     '<h2 id="promo-h">Walk through a home<br>we&rsquo;ve finished.</h2>'
-    '<p>Friday 4 &amp; Saturday 5 December, at Prospect Hill. Drop in during '
-    'opening hours &mdash; no booking needed.</p>'
+    '<p>Book a visit to our Prospect Hill show home &mdash; any Friday or '
+    'Saturday until Christmas, any time from 10am to 4pm.</p>'
     '<div class="promo-actions">'
-    '<a class="btn btn-solid" href="/open-day" data-promo-go>See times &amp; address</a>'
+    '<a class="btn btn-solid" href="/open-day#book" data-promo-go>Book a time</a>'
     '<button type="button" class="promo-no" data-promo-close>Not this time</button>'
     '</div></div>'
     '<button type="button" class="promo-x" aria-label="Close" data-promo-close>'
