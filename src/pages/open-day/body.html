@@ -71,6 +71,7 @@
 .od-sessions.on-dark{border-color:rgba(251,250,248,.26)}
 .od-sessions.on-dark li{border-color:rgba(251,250,248,.26)}
 .od-sessions.on-dark .d,.od-sessions.on-dark .t{color:var(--paper)}
+@media(max-width:520px){.od-sessions .lg{display:none}}
 .od-walkin{font-family:Archivo,sans-serif;font-weight:600;font-size:clamp(1rem,1.3vw,1.1rem);margin:18px 0 0}
 .od-hero .od-walkin{color:var(--paper)}
 .od-reveal{margin-top:24px;width:100%;max-width:560px}
@@ -127,7 +128,11 @@
 <h1>Visit our Hills show home.</h1>
 <p class="od-place">Prospect Hill, Adelaide Hills</p>
 <p class="od-sub">Walk through a finished Templeton Built home, see the materials and finishes up close, and talk to Jordan about your own build. Pick a Friday or Saturday that suits and book a time.</p>
-<ul class="od-sessions on-dark"><li><span class="d">Fridays &amp; Saturdays until Christmas</span><span class="t">10am&ndash;4pm</span></li></ul>
+<ul class="od-sessions on-dark">
+<li data-last="2026-12-05"><span class="d">Fri<span class="lg">day</span> 4 &amp; Sat<span class="lg">urday</span> 5 December</span><span class="t">10am&ndash;4pm</span></li>
+<li data-last="2026-12-12"><span class="d">Fri<span class="lg">day</span> 11 &amp; Sat<span class="lg">urday</span> 12 December</span><span class="t">10am&ndash;4pm</span></li>
+<li data-last="2026-12-19"><span class="d">Fri<span class="lg">day</span> 18 &amp; Sat<span class="lg">urday</span> 19 December</span><span class="t">10am&ndash;4pm</span></li>
+</ul>
 <p class="od-walkin">By booking &mdash; choose any time that suits.</p>
 <div class="od-reveal"><a class="btn btn-light js-book" href="#book" data-placement="hero">Book a time</a></div>
 </div></div>
@@ -144,11 +149,11 @@
 <section class="pad-sm" id="visit"><div class="wrap">
 <div class="od-reg">
 <div class="rev">
-<span class="label">Fridays &amp; Saturdays until Christmas &middot; by booking</span>
+<span class="label">4 &amp; 5, 11 &amp; 12, 18 &amp; 19 December &middot; by booking</span>
 <h2 style="margin:18px 0 16px">Book a time to<br>walk through.</h2>
 <p class="muted">Walk the rooms, open the joinery, stand under the ceilings &mdash; photographs flatten a house, and standing in one tells you what you actually want. Bring your site, your plans, or a number someone else has quoted you.</p>
 <ul class="lp-points" style="margin-top:26px">
-<li>Any Friday or Saturday until 19 December, any time from 10am to 4pm</li>
+<li>Friday 4, Saturday 5, Friday 11, Saturday 12, Friday 18 or Saturday 19 December, any time from 10am to 4pm</li>
 <li>Jordan will be there to meet you &mdash; no pressure and no sales script</li>
 <li>We&rsquo;ll email your confirmation with the address and a calendar invite</li>
 </ul>
@@ -281,6 +286,12 @@
 
   // Days whose last start time (3pm) has gone drop off the list.
   var now = adelaideNow();
+  // The same goes for the weekends listed in the hero, keeping the last one.
+  var weekends = Array.prototype.slice.call(document.querySelectorAll('.od-sessions li[data-last]'));
+  weekends.forEach(function (li, i) {
+    var d = li.getAttribute('data-last');
+    if (i < weekends.length - 1 && (d < now.date || (d === now.date && now.hour >= 15))) li.remove();
+  });
   Array.prototype.slice.call(daySel.querySelectorAll('option[data-date]')).forEach(function (o) {
     var d = o.getAttribute('data-date');
     if (d < now.date || (d === now.date && now.hour >= 15)) o.remove();

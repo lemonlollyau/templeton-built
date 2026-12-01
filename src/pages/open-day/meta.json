@@ -1,14 +1,14 @@
 {
   "slug": "open-day",
-  "title": "Book a Show Home Visit | Fridays & Saturdays to Christmas | Templeton Built",
-  "description": "Book a visit to a finished Templeton Built home in Prospect Hill, Adelaide Hills. Any Friday or Saturday until 19 December, 10am\u20134pm.",
+  "title": "Book a Show Home Visit | Fri & Sat, 4–19 December | Templeton Built",
+  "description": "Book a visit to a finished Templeton Built home in Prospect Hill, Adelaide Hills. Fri 4 & Sat 5, Fri 11 & Sat 12, Fri 18 & Sat 19 December, 10am\u20134pm.",
   "canonical": "https://templetonbuilt.com.au/open-day",
   "robots": "",
   "og": {
     "locale": "en_AU",
     "type": "website",
     "title": "Visit the Templeton Built Hills show home \u2014 book a time",
-    "description": "Walk through a finished Templeton Built home in the Adelaide Hills. Book any Friday or Saturday until Christmas, 10am\u20134pm.",
+    "description": "Walk through a finished Templeton Built home in the Adelaide Hills. Book Fri 4 & Sat 5, Fri 11 & Sat 12 or Fri 18 & Sat 19 December, 10am\u20134pm.",
     "url": "https://templetonbuilt.com.au/open-day",
     "site_name": "Templeton Built",
     "image": "https://templetonbuilt.com.au/wp-content/uploads/2026/11/hills-show-home-front.jpg",
@@ -18,7 +18,7 @@
   "twitter": {
     "card": "summary_large_image",
     "title": "Visit the Templeton Built Hills show home \u2014 book a time",
-    "description": "Walk through a finished Templeton Built home in the Adelaide Hills. Book any Friday or Saturday until Christmas, 10am\u20134pm.",
+    "description": "Walk through a finished Templeton Built home in the Adelaide Hills. Book Fri 4 & Sat 5, Fri 11 & Sat 12 or Fri 18 & Sat 19 December, 10am\u20134pm.",
     "image": "https://templetonbuilt.com.au/wp-content/uploads/2026/11/hills-show-home-front.jpg"
   },
   "schema": [
