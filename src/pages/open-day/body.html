@@ -101,6 +101,32 @@
   .od-reveal .btn{width:100%;justify-content:center}
 }
 
+/* ---- the film ---- */
+.od-film{background:var(--bluestone-deep);color:var(--paper);padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,96px)}
+.od-film-head{max-width:620px;margin-bottom:clamp(24px,3vw,36px)}
+.od-film .label{color:rgba(251,250,248,.7);display:block}
+.od-film h2{color:var(--paper);margin:16px 0 12px}
+.od-film-head p{color:rgba(251,250,248,.78);margin:0;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.6}
+.od-film-frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.od-film-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.od-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  border:0;padding:0;cursor:pointer;color:var(--paper);
+  background:linear-gradient(to top,rgba(14,23,29,.6),rgba(14,23,29,.12) 55%,rgba(14,23,29,.2));
+  font-family:Archivo,sans-serif;font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.od-play-ic{position:relative;width:clamp(64px,7vw,88px);height:clamp(64px,7vw,88px);border:1px solid rgba(251,250,248,.75);border-radius:50%;background:rgba(14,23,29,.28);
+  transition:background .3s ease,transform .3s ease}
+.od-play-ic::after{content:'';position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);
+  border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent var(--paper)}
+.od-play:hover .od-play-ic,.od-play:focus-visible .od-play-ic{background:rgba(251,250,248,.14);transform:scale(1.05)}
+.od-play:focus-visible{outline:2px solid var(--paper);outline-offset:-6px}
+.od-film.playing .od-play{display:none}
+.od-film-foot{margin-top:24px}
+@media(max-width:860px){
+  .od-film .wrap{padding-inline:0}
+  .od-film-head,.od-film-foot{padding-inline:20px}
+  .od-film-foot .btn{width:100%;justify-content:center}
+}
+
 /* ---- booking form ---- */
 .od-form{border:1px solid var(--rule);background:var(--paper);padding:clamp(24px,3vw,38px);scroll-margin-top:24px}
 .od-form h3{color:var(--bluestone);margin:0 0 4px}
@@ -137,6 +163,22 @@
 <div class="od-reveal"><a class="btn btn-light js-book" href="#book" data-placement="hero">Book a time</a></div>
 </div></div>
 </section>
+
+<section class="od-film" id="film" aria-labelledby="od-film-h"><div class="wrap">
+<div class="od-film-head">
+<span class="label">The film</span>
+<h2 id="od-film-h">Take a look inside first.</h2>
+<p>Two minutes in the Prospect Hill home, from the paddocks to the fire pit. Then come and stand in it.</p>
+</div>
+<div class="od-film-frame">
+<video id="od-video" preload="none" playsinline poster="/wp-content/uploads/2026/12/tb-prospect-hill-poster.jpg" aria-label="Film of the Templeton Built show home in Prospect Hill, Adelaide Hills">
+<source src="/wp-content/uploads/2026/12/tb-prospect-hill-720.mp4" type="video/mp4" media="(max-width: 860px)">
+<source src="/wp-content/uploads/2026/12/tb-prospect-hill-1080.mp4" type="video/mp4">
+</video>
+<button class="od-play" type="button" aria-label="Play the film, 2 minutes, with sound"><span class="od-play-ic" aria-hidden="true"></span><span class="od-play-t">Play the film &middot; 2 min</span></button>
+</div>
+<div class="od-film-foot"><a class="btn btn-light js-book" href="#book" data-placement="film">Book a time</a></div>
+</div></section>
 
 <div class="od-strip">
 <figure><img src="/wp-content/uploads/2026/11/hills-show-home-kitchen.jpg" alt="Kitchen with a fluted stone island, marble splashback and brass tapware" loading="lazy" decoding="async"><figcaption>Stone, brass, fluted oak</figcaption></figure>
@@ -265,6 +307,28 @@
   document.querySelectorAll('.js-book').forEach(function (a) {
     a.addEventListener('click', function () { track('open_house_book_click', { placement: a.getAttribute('data-placement') }); });
   });
+
+  // The film loads nothing until someone presses play, then plays with sound
+  // and the browser's own controls. Play, halfway and finish are tracked once each.
+  (function () {
+    var film = document.getElementById('film');
+    var video = document.getElementById('od-video');
+    var play = film && film.querySelector('.od-play');
+    if (!video || !play) return;
+    var sent = {};
+    var once = function (ev) { if (!sent[ev]) { sent[ev] = true; track(ev, { video_title: 'Prospect Hill film' }); } };
+    play.addEventListener('click', function () {
+      film.classList.add('playing');
+      video.controls = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { film.classList.remove('playing'); });
+      once('open_house_video_play');
+    });
+    video.addEventListener('timeupdate', function () {
+      if (video.duration && video.currentTime / video.duration >= 0.5) once('open_house_video_half');
+    });
+    video.addEventListener('ended', function () { once('open_house_video_complete'); });
+  })();
 
   var form = document.getElementById('book');
   if (!form) return;
