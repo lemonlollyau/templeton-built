@@ -9,8 +9,15 @@ Source of truth:
     src/assets/*         css and js, copied to site/assets/
     src/pages/<slug>/    body.html + meta.json per page
 
+    src/projects.json    the project portfolio (see projects.py); edited by
+                         Rachel through /portfolio-editor
+    src/static/          copied into site/ as is (the portfolio editor)
+
 Everything under site/ except wp-content/, api/ and vercel.json is generated
 and safe to delete. Edit src/, never site/.
+
+Vercel runs this script on every deploy (vercel.json buildCommand), so a
+change committed to src/ goes live without anyone building locally.
 """
 import hashlib
 import html as htmllib
@@ -20,6 +27,8 @@ import re
 import shutil
 import sys
 import time
+
+import projects as portfolio
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
@@ -242,7 +251,7 @@ def write_sitemap(pages: dict) -> int:
         encoding="utf-8",
     )
     (SITE / "robots.txt").write_text(
-        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8"
+        f"User-agent: *\nAllow: /\nDisallow: /portfolio-editor\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8"
     )
     return len(urls)
 
@@ -264,12 +273,30 @@ def build(only: list[str] | None = None) -> None:
         if (d / "meta.json").exists()
     }
 
+    # Project pages come from src/projects.json, not from src/pages/.
+    work = portfolio.load(SRC)
+    project_bodies = {}
+    for p in work:
+        m = portfolio.meta(p)
+        pages[m["slug"]] = m
+        project_bodies[m["slug"]] = portfolio.body(p, work)
+
+    # Files that are served as they are, outside the page layout.
+    static = SRC / "static"
+    if static.exists():
+        for f in static.rglob("*"):
+            if f.is_file():
+                target = SITE / f.relative_to(static)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target)
+
     built = 0
     total = 0
     for slug, meta in pages.items():
         if only and slug not in only:
             continue
-        body = (PAGES / slug / "body.html").read_text(encoding="utf-8").strip()
+        body = project_bodies.get(slug) or (PAGES / slug / "body.html").read_text(encoding="utf-8").strip()
+        body = portfolio.fill_grids(body, work)
 
         if slug == "journal":
             body += "\n\n" + journal_index(pages)
@@ -303,6 +330,11 @@ def build(only: list[str] | None = None) -> None:
         print(f"average page: {total // built:,} bytes")
     if not only:
         print(f"sitemap.xml: {write_sitemap(pages)} indexable urls; robots.txt written")
+        # A project that was hidden or removed must stop being served.
+        for d in sorted((SITE / "projects").glob("*/")):
+            if f"projects/{d.name}" not in pages:
+                shutil.rmtree(d)
+                print(f"removed site/projects/{d.name}/ (no longer a visible project)")
 
 
 if __name__ == "__main__":

@@ -39,3 +39,31 @@ articles can't go orphaned the way they did before.
   their body so visitors don't click away from the ad.
 - `"foot_top": true` — shows the "Let's talk about what you're picturing"
   block above the footer columns. Homepage only.
+
+## Projects (the portfolio)
+
+Every project lives in `src/projects.json`: its facts, write-up, photos and
+the order projects appear in. `projects.py` turns it into a page per
+visible project and into the project cards, wherever a page carries
+`<!--project-grid-->` (all projects) or `<!--project-grid:3-->` (the first
+three, on the homepage). There are no hand-written project pages any more.
+
+Rachel edits it at **/portfolio-editor**. She signs in with an emailed link
+(`site/api/portfolio-login.js`), and a publish commits `src/projects.json`
+and any new photos to `main` in one commit (`site/api/portfolio.js`).
+Photos go in `site/wp-content/uploads/projects/<slug>/`.
+
+Because of that, **Vercel runs `build.py` on every deploy** (`buildCommand`
+in `vercel.json`). Local builds still work the same way; commit `site/` as
+before. Pull before editing `src/projects.json` by hand, since the editor
+may have changed it.
+
+Settings it needs in Vercel (Production and Preview):
+
+| | |
+|---|---|
+| `PORTFOLIO_EDITORS` | comma-separated emails allowed to sign in |
+| `GITHUB_TOKEN` | fine-grained token, this repository only, Contents: read and write |
+| `PORTFOLIO_SECRET` | optional; signs links and the session. Falls back to `FORM_TOKEN_SECRET` |
+
+To undo a publish, revert its commit (they're titled `Portfolio: …`).
