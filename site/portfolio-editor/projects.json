@@ -1,0 +1,178 @@
+{
+  "projects": [
+    {
+      "slug": "stirling-residence",
+      "title": "Birch Rd New Home",
+      "suburb": "Stirling",
+      "scope": "New Build/Custom Home",
+      "architect": "Black Rabbit Architecture & Interiors",
+      "home": "New build on a wooded slope",
+      "summary": "A new home on five and a half thousand square metres of steep, wooded ground in Stirling, where the trees and the bushfire rating settled the design before a room was drawn.",
+      "description": "A new custom home in Stirling, designed by Black Rabbit Architecture & Interiors and built by Templeton Built.",
+      "cover": "/wp-content/uploads/2026/11/birch-rd-stirling-exterior.jpg",
+      "sections": [
+        {
+          "heading": "The brief",
+          "body": "A contemporary house that made the most of the Hills outlook and sat lightly among the trees — comfortable for two, and able to absorb family and friends when they arrive. A short list of specifics came with it: somewhere to cook outdoors over wood, a games room, a sauna, and somewhere to properly stop working."
+        },
+        {
+          "heading": "The site",
+          "body": "Steep, and thick with trees. A 27-metre setback from the adjoining forest moved the footprint before the design could be settled, and an extreme bushfire rating decided how the house would be built. Twenty-seven trees came out and around 650 tonnes of soil was shifted to win a level platform — all of it before a single wall went up, and all of it on the budget."
+        },
+        {
+          "heading": "The build",
+          "body": "Structural insulated panels and solar, chosen for the bushfire rating as much as for running costs. Smoked slate brickwork carries through from outside to in. Natural stone, timber battens and oak floors, spotted gum on the deck, Moroccan cedar lining the wine room. Fourteen months from first excavation to handover."
+        },
+        {
+          "heading": "The result",
+          "body": "The living level sits up in the canopy: kitchen, living and dining, butler’s pantry and laundry, and the main suite behind floor-to-ceiling glass, all on one floor. A glass splashback behind the island picks up the trees standing behind it. Sliding doors open to a deck and a wood-fired grill under a mature beech. The lower level takes two more bedrooms, an office, a bathroom, the wine room and the games room."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-exterior-front.jpg",
+          "alt": "Entry and garage in grey brick, with the white upper form set behind",
+          "size": "wide"
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-kitchen.jpg",
+          "alt": "Kitchen with walnut battened joinery and a pale stone island",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-kitchen-dining.jpg",
+          "alt": "Kitchen and dining under clerestory glazing, opening to the garden",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-living.jpg",
+          "alt": "Living room with a face brick fireplace and full-height glazing to the trees",
+          "size": "tall"
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-nook.jpg",
+          "alt": "Reading nook against the brick wall, framed by reeded glass",
+          "size": "tall"
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-garden.jpg",
+          "alt": "The white upper form seen from the lawn, among established beeches",
+          "size": "wide"
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/birch-rd-dusk.jpg",
+          "alt": "The entry lit at dusk, with the driveway and the old beech beyond",
+          "size": "wide"
+        }
+      ],
+      "credit": "Architecture by Black Rabbit Architecture & Interiors. Photography by Christopher Morrison.",
+      "visible": true
+    },
+    {
+      "slug": "semaphore-extension",
+      "title": "South Terrace Residence",
+      "suburb": "Semaphore",
+      "scope": "Extension",
+      "architect": "Mavtect Designs",
+      "home": "Coastal cottage",
+      "summary": "A coastal cottage with a growing family in it, a deep block behind it, and nowhere to put anybody.",
+      "description": "A coastal cottage with a growing family in it, a deep block behind it, and nowhere to put anybody.",
+      "cover": "/wp-content/uploads/2026/11/south-terrace-pool.jpg",
+      "sections": [
+        {
+          "heading": "The brief",
+          "body": "Keep the cottage frontage exactly as the street knows it, and put the family's real living space at the rear, opening to a garden that had never been used properly."
+        },
+        {
+          "heading": "The constraint",
+          "body": "Coastal exposure changes the specification. Fixings, flashings, glazing and external finishes all have to be selected for salt air, and the difference between doing that properly and not shows up within five years."
+        },
+        {
+          "heading": "The work",
+          "body": "A rear addition with a covered alfresco that works as a genuine second living room rather than a paved afterthought. Sightlines were set so the kitchen bench looks straight down the yard."
+        },
+        {
+          "heading": "The result",
+          "body": "The house gained the space without losing the character that made them buy it, and the family stayed in the street they wanted their kids to grow up in."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/wp-content/uploads/2026/11/south-terrace-pool.jpg",
+          "alt": "South Terrace Residence",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/south-terrace-outdoor.jpg",
+          "alt": "Covered outdoor dining at South Terrace, opening to the living room and the pool",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/south-terrace-fireplace.jpg",
+          "alt": "Living room at South Terrace with a stone fireplace and sheer-curtained glazing",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/south-terrace-vaulted.jpg",
+          "alt": "Vaulted living and dining at South Terrace, opening to the pool courtyard",
+          "size": ""
+        }
+      ],
+      "credit": "",
+      "visible": true
+    },
+    {
+      "slug": "meadows-new-home",
+      "title": "MontClair Residence",
+      "suburb": "Meadows",
+      "scope": "New Build/Custom Home",
+      "architect": "",
+      "home": "New build on rural land",
+      "summary": "A new home on rural land, where the site did most of the deciding.",
+      "description": "A new home on rural land, where the site did most of the deciding.",
+      "cover": "/wp-content/uploads/2026/11/montclair-hero.jpg",
+      "sections": [
+        {
+          "heading": "The brief",
+          "body": "A house that suited the way the land sat, rather than a plan dropped onto it. Orientation, prevailing wind and the view were the starting point."
+        },
+        {
+          "heading": "The site",
+          "body": "Rural sites bring their own budget: access, services, soil, water and bushfire requirements can account for a meaningful share of the cost before a wall goes up. All of it was on the schedule from the beginning."
+        },
+        {
+          "heading": "The work",
+          "body": "Designed and built with the living spaces oriented to the north and the working parts of the house buffering the weather side."
+        },
+        {
+          "heading": "The result",
+          "body": "A home that reads as though it grew out of the paddock rather than arriving on a truck."
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/wp-content/uploads/2026/11/montclair-rear.jpg",
+          "alt": "Rear verandah at MontClair under a gabled roof, opening to the lawn",
+          "size": "wide"
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/montclair-kitchen-wide.jpg",
+          "alt": "Kitchen at MontClair with a fluted island, globe pendants and a stone wall",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/montclair-ensuite.jpg",
+          "alt": "Ensuite at MontClair with a twin vanity and fluted glass shower screen",
+          "size": ""
+        },
+        {
+          "src": "/wp-content/uploads/2026/11/montclair-living.jpg",
+          "alt": "Living room at MontClair beside the stone fireplace, opening to the hall",
+          "size": "wide"
+        }
+      ],
+      "credit": "",
+      "visible": true
+    }
+  ]
+}

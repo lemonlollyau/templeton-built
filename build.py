@@ -281,6 +281,12 @@ def build(only: list[str] | None = None) -> None:
         pages[m["slug"]] = m
         project_bodies[m["slug"]] = portfolio.body(p, work)
 
+    # The editor reads the published projects from here when it can't
+    # reach GitHub. The repository is public, so nothing new is exposed.
+    if (SRC / portfolio.FILE).exists():
+        (SITE / "portfolio-editor").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(SRC / portfolio.FILE, SITE / "portfolio-editor" / "projects.json")
+
     # Files that are served as they are, outside the page layout.
     static = SRC / "static"
     if static.exists():

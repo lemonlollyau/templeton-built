@@ -48,7 +48,7 @@ visible project and into the project cards, wherever a page carries
 `<!--project-grid-->` (all projects) or `<!--project-grid:3-->` (the first
 three, on the homepage). There are no hand-written project pages any more.
 
-Rachel edits it at **/portfolio-editor**. She signs in with an emailed link
+Rachel edits it at **/portfolio-editor**, on the page itself: the site's own header, footer and CSS in a frame, with the project drawn into it from the data, so she clicks text to change it and hovers a photo to replace, move, resize or describe it. Until `GITHUB_TOKEN` is set the editor still opens (from `site/portfolio-editor/projects.json`, copied at build time) but can't publish. She signs in with an emailed link
 (`site/api/portfolio-login.js`), and a publish commits `src/projects.json`
 and any new photos to `main` in one commit (`site/api/portfolio.js`).
 Photos go in `site/wp-content/uploads/projects/<slug>/`.

@@ -10,273 +10,207 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16232B;--deep:#0E171D;--slate:#33474F;--zinc:#6E787D;--lime:#E4DED2;--paper:#FBFAF8;--white:#fff;--rule:rgba(22,35,43,.14);--ok:#2F6B4F;--bad:#A23B2A;--display:'Archivo',system-ui,sans-serif;--text:'Newsreader',Georgia,serif}
+/* The editor is a thin bar over the real page. The page itself is the
+   site's own HTML and CSS in an iframe, with this project's content drawn
+   into it from the data, so what Rachel edits is what visitors see. */
+:root{--ink:#16232B;--deep:#0E171D;--slate:#33474F;--zinc:#6E787D;--lime:#E4DED2;--paper:#FBFAF8;--rule:rgba(22,35,43,.14);--ok:#2F6B4F;--bad:#A23B2A;--amber:#C8893A;--bar:56px}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font:400 15px/1.5 var(--display);-webkit-font-smoothing:antialiased}
-button,input,select,textarea{font:inherit;color:inherit}
-a{color:inherit}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink)}
+body{font:400 14px/1.45 'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .lab{font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--zinc)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.btn:hover{background:rgba(22,35,43,.06)}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn.solid:hover{background:var(--deep)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.small{min-height:34px;padding:0 12px;font-size:11px}
-.btn.quiet{border-color:transparent;color:var(--slate)}
-.btn.danger{color:var(--bad);border-color:rgba(162,59,42,.4)}
-input[type=text],input[type=email],textarea,select{width:100%;border:1px solid rgba(22,35,43,.28);background:var(--white);padding:11px 12px;font-size:16px;border-radius:0}
-textarea{font-family:var(--text);font-weight:300;font-size:17px;line-height:1.55;resize:vertical}
-input:focus,textarea:focus,select:focus,.btn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-label.f{display:block}
-label.f>span{display:block;margin-bottom:6px}
-.hint{font-size:13px;color:var(--zinc);margin-top:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:inherit}
+.btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.danger{color:var(--bad)}
+input[type=email],textarea{width:100%;border:1px solid rgba(22,35,43,.3);background:#fff;padding:10px 12px;font-size:16px;border-radius:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 
-/* top bar */
-.bar{background:var(--deep);color:var(--paper);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(4vw,16px);position:sticky;top:0;z-index:5}
-.bar img{height:30px;width:auto;display:block}
-.bar .who{display:flex;align-items:center;gap:14px;font-size:13px;color:rgba(251,250,248,.75);flex-wrap:wrap;justify-content:flex-end}
-.bar a{color:var(--paper)}
-.bar .t{font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(251,250,248,.7);margin-left:16px;padding-left:16px;border-left:1px solid rgba(251,250,248,.25)}
-.brand{display:flex;align-items:center}
-.brand{text-decoration:none}
-.cover{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px;padding:12px;background:var(--white);border:1px solid var(--rule)}
-.cover img,.cover .noimg{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:var(--lime)}
-.cover p{margin:4px 0 0;font-size:14px;color:var(--slate)}
-@media(max-width:560px){.cover{grid-template-columns:1fr}}
+/* bar */
+.bar{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:20;background:var(--deep);color:var(--paper);display:flex;align-items:center;gap:12px;padding:0 14px}
+.bar img.logo{height:26px;width:auto;display:block}
+.picker{display:flex;align-items:center;gap:8px;max-width:340px;border:1px solid rgba(251,250,248,.25);background:transparent;color:var(--paper);height:38px;padding:0 12px;cursor:pointer}
+.picker b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker span{opacity:.6;font-size:11px}
+.vis{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:13px;color:rgba(251,250,248,.85)}
+.vis input{position:absolute;opacity:0;width:1px;height:1px}
+.vis .sw{width:36px;height:20px;background:#5d6a70;position:relative;transition:background .2s}
+.vis .sw::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;transition:transform .2s}
+.vis input:checked+.sw{background:var(--ok)}
+.vis input:checked+.sw::after{transform:translateX(16px)}
+.vis input:focus-visible+.sw{outline:2px solid var(--amber);outline-offset:2px}
+.grow{flex:1}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(251,250,248,.8);max-width:360px}
+.status span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#58b086;flex:none}
+.dot.dirty{background:var(--amber)}
+.dot.busy{background:#9aa3a7;animation:pulse 1s infinite alternate}
+.dot.bad{background:#e0634f}
+@keyframes pulse{to{opacity:.3}}
+.ibtn{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(251,250,248,.25);background:transparent;color:var(--paper);cursor:pointer}
+.ibtn svg{width:16px;height:16px}
+.bar a.out{color:rgba(251,250,248,.7);font-size:12px}
+
+/* hint */
+.hint{position:fixed;top:var(--bar);left:0;right:0;z-index:15;background:var(--lime);color:var(--ink);font-size:13px;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.hint button{border:0;background:none;cursor:pointer;font-weight:600;font-size:12px;text-decoration:underline}
+
+/* the page */
+iframe.page{position:fixed;left:0;right:0;bottom:0;top:var(--bar);width:100%;height:calc(100% - var(--bar));border:0;background:#fff}
+body.with-hint iframe.page{top:calc(var(--bar) + 34px);height:calc(100% - var(--bar) - 34px)}
+
+/* drawers */
+.scrim{position:fixed;inset:var(--bar) 0 0 0;background:rgba(14,23,29,.35);z-index:18}
+.drawer{position:fixed;top:var(--bar);bottom:0;left:0;width:min(380px,100%);background:var(--paper);z-index:19;overflow:auto;padding:20px 16px 40px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.drawer.right{left:auto;right:0}
+.drawer h2{font-size:20px;letter-spacing:-.02em;margin:0 0 4px}
+.drawer p.sub{margin:0 0 16px;color:var(--zinc);font-size:13px}
+.plist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.pitem{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border:1px solid var(--rule);background:#fff;cursor:pointer}
+.pitem.on{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.pitem img,.pitem .noimg{width:64px;height:46px;object-fit:cover;display:block;background:var(--lime)}
+.pitem b{display:block;font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem small{color:var(--zinc);font-size:12px}
+.pill{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;background:var(--lime);color:var(--slate);margin-left:6px}
+.moves{display:flex;flex-direction:column}
+.mv{width:30px;height:22px;border:0;background:none;cursor:pointer;color:var(--slate);display:grid;place-items:center}
+.mv:hover{background:rgba(22,35,43,.08)}
+.mv:disabled{opacity:.2;cursor:default;background:none}
+.mv svg{width:12px;height:12px}
+.drawer label.f{display:block;margin-bottom:16px}
+.drawer label.f span{display:block;margin-bottom:6px}
+.drawer .small{font-size:12px;color:var(--zinc);margin-top:5px}
+.confirm{background:var(--lime);padding:12px;margin-top:10px;font-size:13px}
+.confirm div{display:flex;gap:8px;margin-top:10px}
 
 /* sign in */
-.signin{min-height:calc(100svh - 54px);display:grid;place-items:center;padding:40px 16px}
+.signin{min-height:100%;display:grid;place-items:center;padding:calc(var(--bar) + 40px) 16px 40px}
 .signin .card{width:min(440px,100%)}
-.signin h1{font-size:clamp(2rem,5vw,2.6rem);letter-spacing:-.03em;line-height:1.02;margin:12px 0 12px}
-.signin p{font-family:var(--text);font-weight:300;font-size:18px;color:var(--slate);margin:0 0 24px}
+.signin h1{font-size:clamp(2rem,5vw,2.6rem);letter-spacing:-.03em;line-height:1.02;margin:12px 0}
+.signin p{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:18px;color:var(--slate);margin:0 0 22px}
 .signin form{display:grid;gap:12px}
-.note{padding:12px 14px;background:var(--lime);font-size:14px;margin-bottom:18px}
+.note{padding:12px 14px;background:var(--lime);font-size:14px;margin-bottom:16px}
 .note.bad{background:rgba(162,59,42,.1);color:var(--bad)}
+.signin .btn{min-height:46px}
 
-/* workspace */
-.work{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100svh - 54px)}
-.side{border-right:1px solid var(--rule);padding:22px 16px 120px;background:#F4F2EE}
-.side h2{font-size:13px;margin:0 0 12px}
-.plist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px}
-.pitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border:1px solid transparent;background:var(--paper);cursor:pointer}
-.pitem:hover{border-color:var(--rule)}
-.pitem.on{border-color:var(--ink)}
-.pitem img,.pitem .noimg{width:56px;height:42px;object-fit:cover;display:block;background:var(--lime)}
-.pitem b{display:block;font-weight:600;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pitem small{color:var(--zinc);font-size:12px}
-.pill{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;background:var(--lime);color:var(--slate);margin-left:4px}
-.moves{display:flex;flex-direction:column}
-.ib{width:30px;height:24px;border:0;background:transparent;cursor:pointer;color:var(--slate);display:grid;place-items:center;padding:0}
-.ib:hover{background:rgba(22,35,43,.08)}
-.ib:disabled{opacity:.25;cursor:default;background:none}
-.ib svg{width:12px;height:12px}
-
-.main{padding:28px max(3vw,16px) 140px;max-width:1180px}
-.phead{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
-.phead .title{flex:1 1 360px}
-.phead .title input{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;letter-spacing:-.025em;border:0;border-bottom:1px solid rgba(22,35,43,.28);background:transparent;padding:6px 0}
-.phead .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;user-select:none}
-.toggle input{position:absolute;opacity:0;width:1px;height:1px}
-.toggle .sw{width:40px;height:22px;background:#C9CDCF;position:relative;transition:background .2s}
-.toggle .sw::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;transition:transform .2s}
-.toggle input:checked+.sw{background:var(--ok)}
-.toggle input:checked+.sw::after{transform:translateX(18px)}
-.toggle input:focus-visible+.sw{outline:2px solid var(--ink);outline-offset:2px}
-.urlline{font-size:13px;color:var(--zinc);margin:0 0 26px}
-.block{border-top:1px solid var(--ink);padding-top:16px;margin-top:34px}
-.block>header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.block h3{font-size:1.25rem;letter-spacing:-.02em;margin:0}
-.block>header p{margin:0;color:var(--zinc);font-size:14px}
-
-/* photos */
-.drop{border:1.5px dashed rgba(22,35,43,.35);padding:22px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;color:var(--slate);margin-bottom:18px;background:rgba(255,255,255,.5)}
-.drop.over{background:var(--lime);border-color:var(--ink)}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.ph{background:var(--white);border:1px solid var(--rule);display:flex;flex-direction:column}
-.ph.dragging{opacity:.4}
-.ph.target{outline:2px solid var(--ink);outline-offset:2px}
-.ph .img{position:relative;aspect-ratio:4/3;background:var(--lime);overflow:hidden;cursor:grab}
-.ph.wide .img{aspect-ratio:21/9}
-.ph.tall .img{aspect-ratio:3/4}
-.ph .img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.ph .badge{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--paper);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px}
-.ph .num{position:absolute;top:8px;right:8px;background:rgba(14,23,29,.7);color:#fff;font-size:11px;font-weight:600;padding:3px 7px}
-.ph .busy{position:absolute;inset:0;background:rgba(14,23,29,.55);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:500;text-align:center;padding:10px}
-.ph .busy.bad{background:rgba(162,59,42,.85)}
-.ph .body{padding:10px;display:grid;gap:8px}
-.ph textarea{font-family:var(--display);font-size:14px;line-height:1.4;padding:8px;min-height:58px}
-.ph .row{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.ph select{width:auto;padding:6px 8px;font-size:13px}
-.ph .row .grp{display:flex;gap:2px}
-.ph .ib{width:34px;height:34px;border:1px solid var(--rule)}
-.ph .ib svg{width:14px;height:14px}
-
-/* details */
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
-.span2{grid-column:1/-1}
-.sec{border:1px solid var(--rule);background:var(--white);padding:14px;display:grid;gap:10px;margin-bottom:12px}
-.sec .row{display:flex;gap:8px;align-items:center}
-.sec .row input{font-weight:600}
-.empty{padding:40px 0;color:var(--zinc);font-family:var(--text);font-size:19px;font-weight:300}
-
-/* publish bar */
-.pub{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--white);border-top:1px solid var(--ink);padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.pub .st{display:flex;align-items:center;gap:10px;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
-.dot.dirty{background:#C8893A}
-.dot.busy{background:var(--zinc);animation:pulse 1s infinite alternate}
-.dot.bad{background:var(--bad)}
-@keyframes pulse{to{opacity:.3}}
-.pub .acts{display:flex;gap:10px}
-.confirm{background:var(--lime);padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;font-size:14px}
-
-@media(max-width:860px){
-  .work{grid-template-columns:1fr}
-  .side{border-right:0;border-bottom:1px solid var(--rule);padding-bottom:16px}
-  .grid2{grid-template-columns:1fr}
-  .bar .t{display:none}
+@media(max-width:820px){
+  .status span:last-child{display:none}
+  .vis .t{display:none}
+  .picker{max-width:170px}
+  .hint span{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:560px){.bar .brand{display:none}}
 </style>
 </head>
 <body>
 
 <header class="bar">
-  <a class="brand" href="/" aria-label="Templeton Built website"><img src="/wp-content/uploads/2026/10/TempletonBuilt-Logo-White-Horiz.png" alt="Templeton Built" width="90" height="30"><span class="t">Portfolio editor</span></a>
-  <div class="who" id="who" hidden><span id="who-email"></span><a href="/projects" target="_blank" rel="noopener">Projects page</a><a href="/api/portfolio-login?out=1">Sign out</a></div>
+  <a class="brand" href="/" target="_blank" rel="noopener"><img class="logo" src="/wp-content/uploads/2026/10/TempletonBuilt-Logo-White-Horiz.png" alt="Templeton Built" width="78" height="26"></a>
+  <span id="tools" hidden style="display:contents">
+    <button class="picker" type="button" id="picker" aria-haspopup="dialog"><b id="picker-title">Projects</b><span>&#9662;</span></button>
+    <label class="vis" title="Show this project on the website"><input type="checkbox" id="visible"><span class="sw"></span><span class="t" id="vis-text">On website</span></label>
+    <span class="grow"></span>
+    <span class="status"><span class="dot" id="dot"></span><span id="status">Everything is published.</span></span>
+    <button class="btn" type="button" id="discard" hidden>Discard</button>
+    <button class="btn solid" type="button" id="publish" disabled>Publish</button>
+    <button class="ibtn" type="button" id="settings-btn" aria-label="Page settings"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  </span>
 </header>
+
+<div class="hint" id="hint" hidden><span>Click any words on the page to change them. Hover over a photo for its options. Nothing goes live until you press <b>Publish</b>.</span><button type="button" id="hint-close">Got it</button></div>
 
 <section class="signin" id="signin" hidden>
   <div class="card">
     <span class="lab">Templeton Built</span>
     <h1>Portfolio editor</h1>
     <p>Enter your email and we&rsquo;ll send you a sign-in link.</p>
-    <div class="note bad" id="expired" hidden>That link has expired or already been replaced. Ask for a new one below.</div>
+    <div class="note bad" id="expired" hidden>That link has expired. Ask for a new one below.</div>
     <div class="note" id="sent" hidden>If that address can edit the portfolio, a sign-in link is on its way. It works for 20 minutes; check your junk folder if it hasn&rsquo;t arrived in a minute or two.</div>
     <div class="note bad" id="signin-err" hidden></div>
     <form id="signin-form">
-      <label class="f"><span class="lab">Email</span><input type="email" id="signin-email" name="email" autocomplete="email" required></label>
-      <button class="btn solid" type="submit" id="signin-btn">Email me a sign-in link</button>
+      <label><span class="lab">Email</span><input type="email" id="signin-email" autocomplete="email" required></label>
+      <button class="btn dark" type="submit" id="signin-btn">Email me a sign-in link</button>
     </form>
   </div>
 </section>
 
-<div class="work" id="work" hidden>
-  <aside class="side">
-    <h2 class="lab">Projects, in website order</h2>
-    <ul class="plist" id="plist"></ul>
-    <button class="btn small" type="button" id="add">+ Add a project</button>
-    <p class="hint">The first project is the large one at the top of the projects page. The homepage shows the first three.</p>
-  </aside>
-  <main class="main" id="main"></main>
-</div>
+<iframe class="page" id="page" title="Project page preview" hidden></iframe>
 
-<div class="pub" id="pub" hidden>
-  <div class="st"><span class="dot" id="pub-dot"></span><span id="pub-text">Everything is published.</span></div>
-  <div class="acts">
-    <button class="btn quiet" type="button" id="discard" hidden>Discard changes</button>
-    <button class="btn solid" type="button" id="publish" disabled>Publish</button>
-  </div>
-</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="projects" hidden aria-label="Projects">
+  <h2>Projects</h2>
+  <p class="sub">In website order. The first is the large one on the projects page; the homepage shows the first three.</p>
+  <ul class="plist" id="plist"></ul>
+  <button class="btn dark" type="button" id="add">+ Add a project</button>
+</aside>
+<aside class="drawer right" id="settings" hidden aria-label="Page settings">
+  <h2>Page settings</h2>
+  <p class="sub" id="settings-url"></p>
+  <label class="f"><span class="lab">Search description</span><textarea id="desc" rows="4"></textarea><div class="small">What Google shows under the page title. One sentence; leave empty to use the line under the project name.</div></label>
+  <p><a id="live-link" href="#" target="_blank" rel="noopener">View the live page</a></p>
+  <button class="btn danger" type="button" id="delete">Delete this project</button>
+  <div class="confirm" id="confirm" hidden>Its page comes off the website when you publish. Photos are kept, so it can be restored.
+    <div><button class="btn" type="button" id="keep">Keep it</button><button class="btn danger" type="button" id="really-delete">Delete</button></div></div>
+</aside>
+
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/*" multiple hidden>
 
 <script>
 {
 const API = '/api/portfolio';
 const MAX_EDGE = 2400;
-const SCOPES = ['New Build/Custom Home', 'Extension', 'Renovation', 'Knockdown & Rebuild', 'Interior Design'];
-const ICON = {
+const SVG = {
   up: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
   down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
-  left: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
-  right: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
-  x: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
 };
+const SIZES = { '': 'Standard', wide: 'Wide', tall: 'Tall' };
+const NEXT_SIZE = { '': 'wide', wide: 'tall', tall: '' };
 
-const state = { projects: [], saved: '[]', sha: null, raw: '', current: null, uploads: {}, previews: {}, busy: 0, publishing: false, error: '' };
+const S = { projects: [], saved: '[]', sha: null, raw: '', current: null, uploads: {}, previews: {}, busy: 0, publishing: false, error: '', justPublished: false, readOnly: false };
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const project = () => S.projects.find((p) => p.slug === S.current);
+const dirty = () => JSON.stringify(S.projects) !== S.saved;
+const coverOf = (p) => p.cover || (p.gallery.find((g) => g.src) || {}).src || '';
+const move = (arr, i, j) => { if (j < 0 || j >= arr.length) return; const [x] = arr.splice(i, 1); arr.splice(j, 0, x); };
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
-function h(tag, props, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(props || {})) {
-    if (v == null || v === false) continue;
-    if (k === 'class') el.className = v;
-    else if (k === 'html') el.innerHTML = v; // only ever our own icon strings
-    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'value') el.value = v;
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
-  return el;
-}
-
-const project = () => state.projects.find((p) => p.slug === state.current);
-const dirty = () => JSON.stringify(state.projects) !== state.saved;
-
-function imgSrc(path) {
-  return state.previews[path] || path;
-}
-function imgEl(path, alt) {
-  const el = h('img', { src: imgSrc(path), alt: alt || '', loading: 'lazy' });
-  // A photo published a moment ago isn't on the live site until Vercel
-  // finishes rebuilding; show it from the repository meanwhile.
-  el.addEventListener('error', () => {
-    if (state.raw && !el.dataset.fallback && path.startsWith('/wp-content/')) { el.dataset.fallback = 1; el.src = state.raw + path; }
-  });
-  return el;
+function src(path) {
+  if (!path) return '';
+  return S.previews[path] || path;
 }
 
 async function api(method, body) {
-  const r = await fetch(API, {
-    method, credentials: 'same-origin',
-    headers: body ? { 'Content-Type': 'application/json' } : {},
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  const r = await fetch(API, { method, credentials: 'same-origin', headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   let data = {};
   try { data = await r.json(); } catch {}
-  if (r.status === 401) { showSignin(); throw new Error(data.error || 'Signed out.'); }
-  if (!r.ok) throw new Error(data.error || `Something went wrong (${r.status}).`);
+  if (r.status === 401) { showSignin(); const e = new Error(data.error || 'Signed out.'); e.status = 401; throw e; }
+  if (!r.ok) { const e = new Error(data.error || `Something went wrong (${r.status}).`); e.status = r.status; throw e; }
   return data;
 }
 
-/* ---------- sign in ---------- */
+/* ================= sign in ================= */
 function showSignin() {
-  $('work').hidden = true; $('pub').hidden = true; $('who').hidden = true; $('signin').hidden = false;
+  $('tools').hidden = true; $('page').hidden = true; $('hint').hidden = true; $('signin').hidden = false;
+  closeDrawers();
   if (new URLSearchParams(location.search).get('link') === 'expired') $('expired').hidden = false;
 }
 $('signin-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = $('signin-btn');
-  btn.disabled = true; $('signin-err').hidden = true; $('sent').hidden = true;
+  const btn = $('signin-btn'); btn.disabled = true;
+  $('signin-err').hidden = true; $('sent').hidden = true;
   try {
     const r = await fetch('/api/portfolio-login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('signin-email').value }) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(data.error || 'That didn’t send. Try again.');
     $('sent').hidden = false; $('expired').hidden = true;
-  } catch (err) {
-    $('signin-err').textContent = err.message; $('signin-err').hidden = false;
-  } finally { btn.disabled = false; }
+  } catch (err) { $('signin-err').textContent = err.message; $('signin-err').hidden = false; }
+  finally { btn.disabled = false; }
 });
 
-/* ---------- load ---------- */
-async function load() {
-  let data;
-  try { data = await api('GET'); } catch (err) { if (!$('signin').hidden) return; return fatal(err.message); }
-  state.projects = data.projects.map(normalise);
-  state.saved = JSON.stringify(state.projects);
-  state.sha = data.sha; state.raw = data.raw;
-  if (!state.projects.some((p) => p.slug === state.current)) state.current = state.projects[0] ? state.projects[0].slug : null;
-  $('who-email').textContent = data.editor;
-  $('signin').hidden = true; $('who').hidden = false; $('work').hidden = false; $('pub').hidden = false;
-  if (location.search) history.replaceState(null, '', location.pathname);
-  render();
-}
-function fatal(msg) {
-  $('work').hidden = false; $('pub').hidden = true;
-  $('main').replaceChildren(h('div', { class: 'note bad' }, msg));
-}
+/* ================= load ================= */
 function normalise(p) {
   return {
     slug: p.slug, title: p.title || '', suburb: p.suburb || '', scope: p.scope || '', architect: p.architect || '', home: p.home || '',
@@ -287,133 +221,269 @@ function normalise(p) {
   };
 }
 
-/* ---------- render ---------- */
-function render() { renderList(); renderProject(); renderPub(); }
-
-function move(arr, i, j) { if (j < 0 || j >= arr.length) return; const [x] = arr.splice(i, 1); arr.splice(j, 0, x); }
-
-function renderList() {
-  const list = $('plist');
-  list.replaceChildren(...state.projects.map((p, i) => {
-    const cover = p.cover || (p.gallery[0] && p.gallery[0].src);
-    return h('li', { class: 'pitem' + (p.slug === state.current ? ' on' : ''), onclick: () => { state.current = p.slug; render(); window.scrollTo(0, 0); } },
-      cover ? imgEl(cover) : h('span', { class: 'noimg' }),
-      h('div', null, h('b', null, p.title || 'Untitled project'), h('small', null, p.suburb || '—', p.visible ? null : h('span', { class: 'pill' }, 'Hidden'))),
-      h('div', { class: 'moves' },
-        h('button', { class: 'ib', type: 'button', 'aria-label': `Move ${p.title} up`, disabled: i === 0, html: ICON.up, onclick: (e) => { e.stopPropagation(); move(state.projects, i, i - 1); render(); } }),
-        h('button', { class: 'ib', type: 'button', 'aria-label': `Move ${p.title} down`, disabled: i === state.projects.length - 1, html: ICON.down, onclick: (e) => { e.stopPropagation(); move(state.projects, i, i + 1); render(); } })));
-  }));
+async function load() {
+  let data;
+  try {
+    data = await api('GET');
+  } catch (err) {
+    if (err.status === 401) return;
+    if (err.status !== 503) { $('signin').hidden = false; $('signin-err').textContent = err.message; $('signin-err').hidden = false; return; }
+    // Signed in, but publishing isn't connected yet: still show the pages.
+    const r = await fetch('/portfolio-editor/projects.json', { cache: 'no-store' });
+    data = { ...(await r.json()), sha: null, readOnly: true, notice: err.message };
+  }
+  S.projects = data.projects.map(normalise);
+  S.saved = JSON.stringify(S.projects);
+  S.sha = data.sha; S.raw = data.raw || ''; S.readOnly = !!data.readOnly;
+  if (S.readOnly) S.error = 'Publishing isn’t connected yet. You can try the editor, but changes can’t be saved.';
+  const want = location.hash.slice(1);
+  S.current = (S.projects.find((p) => p.slug === want) || S.projects[0] || {}).slug || null;
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+  $('signin').hidden = true; $('tools').hidden = false; $('page').hidden = false;
+  if (!store.get('tb-editor-hint')) { $('hint').hidden = false; document.body.classList.add('with-hint'); }
+  await setupFrame();
+  render();
 }
 
-function field(label, p, key, { hint, rows, list, span } = {}) {
-  const input = rows
-    ? h('textarea', { rows, value: p[key], oninput: (e) => { p[key] = e.target.value; changed(); } })
-    : h('input', { type: 'text', value: p[key], list, oninput: (e) => { p[key] = e.target.value; changed(); } });
-  return h('label', { class: 'f' + (span ? ' span2' : '') }, h('span', { class: 'lab' }, label), input, hint ? h('div', { class: 'hint' }, hint) : null);
+$('hint-close').addEventListener('click', () => { $('hint').hidden = true; document.body.classList.remove('with-hint'); store.set('tb-editor-hint', '1'); });
+
+/* ================= the page ================= */
+let fdoc = null, fmain = null;
+
+const FRAME_CSS = `
+.rev{opacity:1!important;transform:none!important}
+html{scroll-behavior:auto!important}
+#nav{position:absolute!important}
+[data-f],[data-k]{outline:1px dashed transparent;outline-offset:5px;cursor:text;transition:outline-color .15s;border-radius:1px}
+[data-f]:hover,[data-k]:hover{outline-color:#C8893A}
+[data-f]:focus,[data-k]:focus{outline:2px solid #C8893A;outline-offset:5px}
+[data-f]:empty::before,[data-k]:empty::before{content:attr(data-ph);opacity:.45;font-style:italic;pointer-events:none}
+.tb-body{white-space:pre-wrap}
+.phero .tb-cover{position:absolute;bottom:24px;right:max(4vw,16px);z-index:3;display:flex;gap:8px;align-items:center}
+.tb-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;background:rgba(251,250,248,.95);color:#16232B;font:600 11px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.tb-btn:hover{background:#fff}
+.tb-btn.dark{background:#16232B;color:#FBFAF8}
+.tb-btn.danger{color:#A23B2A}
+.tb-sec{position:relative}
+.tb-sec .tb-sectools{position:absolute;left:-46px;top:2.1em;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .15s}
+.tb-sec:hover .tb-sectools,.tb-sec:focus-within .tb-sectools{opacity:1}
+.tb-sectools button{width:34px;height:30px;border:1px solid rgba(22,35,43,.2);background:#fff;cursor:pointer;font:600 13px Archivo,sans-serif;color:#16232B}
+.tb-add-sec{margin-top:28px}
+.cs-gallery .tb-ph{position:relative;aspect-ratio:4/3;background:#E4DED2;outline:2px solid transparent;outline-offset:3px}
+.cs-gallery .tb-ph.wide{grid-column:1/-1;aspect-ratio:21/9}
+.cs-gallery .tb-ph.tall{aspect-ratio:3/4}
+.cs-gallery .tb-ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block;cursor:grab}
+.cs-gallery .tb-ph:hover,.cs-gallery .tb-ph:focus-within{outline-color:#C8893A}
+.cs-gallery .tb-ph.drag{opacity:.4}
+.cs-gallery .tb-ph.target{outline:3px solid #16232B}
+.tb-tools{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;opacity:0;transition:opacity .15s}
+.tb-ph:hover .tb-tools,.tb-ph:focus-within .tb-tools{opacity:1}
+.tb-alt{position:absolute;left:10px;right:10px;bottom:10px;opacity:0;transition:opacity .15s}
+.tb-ph:hover .tb-alt,.tb-ph:focus-within .tb-alt{opacity:1}
+.tb-alt textarea{width:100%;box-sizing:border-box;border:0;padding:8px 10px;font:400 13px/1.35 Archivo,sans-serif;background:rgba(251,250,248,.96);color:#16232B;resize:none;height:52px!important;min-height:0!important;max-height:52px}
+.tb-badge{position:absolute;top:10px;right:10px;background:#16232B;color:#FBFAF8;font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 8px}
+.tb-ph:hover .tb-badge{opacity:0}
+.tb-busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(14,23,29,.55);color:#fff;font:500 14px Archivo,sans-serif;text-align:center;padding:12px}
+.tb-busy.bad{background:rgba(162,59,42,.85)}
+.tb-addph{aspect-ratio:4/3;border:2px dashed rgba(22,35,43,.35);background:rgba(228,222,210,.35);display:grid;place-items:center;text-align:center;cursor:pointer;font:600 12px/1.5 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#16232B;width:100%}
+.tb-addph small{display:block;font-weight:400;letter-spacing:0;text-transform:none;font-size:13px;color:#5B6B72}
+.tb-addph.over,.cs-gallery.over .tb-addph{background:#E4DED2;border-color:#16232B}
+.tb-ro{pointer-events:none}
+.tb-ro-note{display:block;margin-bottom:12px;font:500 11px/1 Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6E787D}
+.tb-fact-empty b{opacity:.45;font-style:italic}
+.tb-hidden-banner{background:#C8893A;color:#16232B;font:600 12px/1.4 Archivo,sans-serif;letter-spacing:.06em;text-align:center;padding:8px 16px}
+`;
+
+async function setupFrame() {
+  const frame = $('page');
+  const html = await fetch('/projects', { credentials: 'same-origin' }).then((r) => r.text());
+  // The site's own page as a shell, minus its scripts: no analytics, no
+  // popups, nothing reacting to clicks. Only its header, footer and CSS.
+  const shell = html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<dialog[\s\S]*?<\/dialog>/gi, '')
+    .replace('</head>', `<style>${FRAME_CSS}</style></head>`);
+  await new Promise((resolve) => { frame.onload = resolve; frame.srcdoc = shell; });
+  fdoc = frame.contentDocument;
+  fmain = fdoc.getElementById('main');
+  bindFrame();
 }
 
-function renderProject() {
-  const main = $('main');
+function cardHTML(p) {
+  const spec = [['Suburb', p.suburb], ['Scope', p.scope], ['Architect', p.architect]].filter(([, v]) => v)
+    .map(([k, v]) => `<div>${k}<b>${esc(v)}</b></div>`).join('');
+  return `<a class="proj rev"><div class="proj-img"><img src="${esc(src(coverOf(p)))}" alt=""></div><h3>${esc(p.title)}</h3><div class="spec spec-2">${spec}</div></a>`;
+}
+
+function pageHTML(p) {
+  const cover = coverOf(p);
+  const label = [p.scope, p.suburb].filter(Boolean).join(' · ');
+  const facts = [['suburb', 'Suburb'], ['scope', 'Scope'], ['architect', 'Architect'], ['home', 'Home']];
+  const ce = 'contenteditable="plaintext-only" spellcheck="true"';
+  const out = [];
+  out.push(`<section class="phero"><div class="phero-img">${cover ? `<img src="${esc(src(cover))}" alt="">` : ''}</div>
+    <div class="tb-cover"><button class="tb-btn" type="button" data-act="cover-upload">Change cover photo</button></div>
+    <div class="wrap phero-in"><span class="label" id="tb-label">${esc(label)}</span>
+    <h1 data-f="title" data-single data-ph="Project name" ${ce}>${esc(p.title)}</h1>
+    <p class="phero-sub" data-f="summary" data-single data-ph="One line about the project" ${ce}>${esc(p.summary)}</p></div></section>`);
+  out.push(`<section class="pad-sm"><div class="wrap"><div class="cs-facts">${facts.map(([k, l]) =>
+    `<div class="cs-fact${p[k] ? '' : ' tb-fact-empty'}"><span class="label">${l}</span><b data-f="${k}" data-single data-ph="Add ${l.toLowerCase()}" ${ce}>${esc(p[k])}</b></div>`).join('')}</div></div></section>`);
+  out.push(`<section class="pad-sm pad-t0"><div class="wrap-narrow"><div class="prose">${p.sections.map((s, i) =>
+    `<div class="tb-sec"><div class="tb-sectools"><button type="button" data-act="sec-up" data-i="${i}" title="Move up" aria-label="Move section up">&uarr;</button><button type="button" data-act="sec-down" data-i="${i}" title="Move down" aria-label="Move section down">&darr;</button><button type="button" data-act="sec-del" data-i="${i}" title="Remove section" aria-label="Remove section">&times;</button></div>
+     <h2 data-k="heading" data-i="${i}" data-single data-ph="Heading" ${ce}>${esc(s.heading)}</h2>
+     <p class="tb-body" data-k="body" data-i="${i}" data-ph="Write this section. Leave a blank line between paragraphs." ${ce}>${esc(s.body)}</p></div>`).join('')}
+    <button class="tb-btn dark tb-add-sec" type="button" data-act="sec-add">+ Add a section</button></div></div></section>`);
+  const coverSrc = cover;
+  out.push(`<section class="pad-sm"><div class="wrap"><div class="cs-gallery" id="tb-gallery">${p.gallery.map((g, i) => {
+    const isCover = g.src && g.src === coverSrc;
+    return `<div class="tb-ph${g.size ? ' ' + g.size : ''}" data-ph-i="${i}" draggable="${g.src ? 'true' : 'false'}" tabindex="-1">
+      ${g.src || g.preview ? `<img src="${esc(g.src ? src(g.src) : g.preview)}" alt="${esc(g.alt)}" draggable="false">` : ''}
+      ${isCover ? '<span class="tb-badge">Cover</span>' : ''}
+      ${g.src ? `<div class="tb-tools">
+        ${isCover ? '' : `<button class="tb-btn" type="button" data-act="ph-cover" data-i="${i}">Make cover</button>`}
+        <button class="tb-btn" type="button" data-act="ph-size" data-i="${i}" title="Change size">${SIZES[g.size || '']} &#8635;</button>
+        <button class="tb-btn" type="button" data-act="ph-left" data-i="${i}" aria-label="Move earlier"${i === 0 ? ' disabled' : ''}>&larr;</button>
+        <button class="tb-btn" type="button" data-act="ph-right" data-i="${i}" aria-label="Move later"${i === p.gallery.length - 1 ? ' disabled' : ''}>&rarr;</button>
+        <button class="tb-btn" type="button" data-act="ph-replace" data-i="${i}">Replace</button>
+        <button class="tb-btn danger" type="button" data-act="ph-del" data-i="${i}">Remove</button></div>
+      <div class="tb-alt"><textarea data-alt="${i}" placeholder="Describe this photo, e.g. Kitchen with a curved stone island" aria-label="Photo description">${esc(g.alt)}</textarea></div>` : ''}
+      ${g.uploading ? '<div class="tb-busy">Uploading…</div>' : ''}${g.failed ? `<div class="tb-busy bad">${esc(g.failed)}</div>` : ''}
+    </div>`;
+  }).join('')}<button class="tb-addph" type="button" data-act="add-photos">+ Add photos<small>or drag them here</small></button></div>
+    <p class="credit" data-f="credit" data-single data-ph="Add a photo credit, e.g. Photography by …" ${ce}>${esc(p.credit)}</p></div></section>`);
+  const others = S.projects.filter((o) => o.slug !== p.slug && o.visible && coverOf(o)).slice(0, 4);
+  if (others.length) out.push(`<section class="white pad tb-ro"><div class="wrap"><div class="sec-head"><span class="tb-ro-note">Filled in automatically</span><span class="label">More work</span><h2 class="rev">Other projects.</h2></div><div class="work-grid">${others.map(cardHTML).join('')}</div></div></section>`);
+  out.push(`<section class="stone pad-sm tb-ro"><div class="wrap" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center"><div class="rev"><h2 style="max-width:18ch">Want to see this one in person?</h2><p style="margin-top:18px;max-width:46ch">We can usually arrange a walk-through of a completed home, and put you in touch with the owners. It is the most useful hour you will spend choosing a builder.</p></div><a class="btn btn-solid rev">Start A Conversation</a></div></section>`);
+  return out.join('\n');
+}
+
+function renderPage() {
+  if (!fmain) return;
   const p = project();
-  if (!p) { main.replaceChildren(h('p', { class: 'empty' }, 'No projects yet. Add one from the list.')); return; }
-
-  const photos = p.gallery.filter((g) => g.src);
-  const toggle = h('label', { class: 'toggle' },
-    h('input', { type: 'checkbox', checked: p.visible, onchange: (e) => {
-      if (e.target.checked && !photos.length) { e.target.checked = false; alert('Add at least one photo first.'); return; }
-      p.visible = e.target.checked; changed(); renderList();
-    } }), h('span', { class: 'sw' }), h('span', null, 'Show on website'));
-
-  const confirmBox = h('div', { class: 'confirm', hidden: true },
-    h('span', null, `Delete ${p.title || 'this project'}? Its page comes off the website when you publish.`),
-    h('span', null,
-      h('button', { class: 'btn small quiet', type: 'button', onclick: () => { confirmBox.hidden = true; } }, 'Keep it'),
-      h('button', { class: 'btn small danger', type: 'button', onclick: () => {
-        state.projects = state.projects.filter((x) => x !== p);
-        state.current = state.projects[0] ? state.projects[0].slug : null; render();
-      } }, 'Delete')));
-
-  main.replaceChildren(
-    h('div', { class: 'phead' },
-      h('div', { class: 'title' }, h('span', { class: 'lab' }, 'Project name'),
-        h('input', { type: 'text', value: p.title, 'aria-label': 'Project name', oninput: (e) => { p.title = e.target.value; changed(); renderList(); } })),
-      h('div', { class: 'acts' }, toggle,
-        h('a', { class: 'btn small', href: `/projects/${p.slug}`, target: '_blank', rel: 'noopener' }, 'View page'),
-        h('button', { class: 'btn small danger', type: 'button', onclick: () => { confirmBox.hidden = false; } }, 'Delete'))),
-    h('p', { class: 'urlline' }, `templetonbuilt.com.au/projects/${p.slug}`, p.visible ? '' : ' · hidden from the website'),
-    confirmBox,
-    photosBlock(p),
-    h('section', { class: 'block' },
-      h('header', null, h('h3', null, 'Details'), h('p', null, 'Shown under the project name and on its card.')),
-      h('datalist', { id: 'scopes' }, ...SCOPES.map((s) => h('option', { value: s }))),
-      h('div', { class: 'grid2' },
-        field('Suburb', p, 'suburb'),
-        field('Scope', p, 'scope', { list: 'scopes', hint: 'For example New Build/Custom Home, Extension or Renovation.' }),
-        field('Architect', p, 'architect', { hint: 'Leave empty if there wasn’t one.' }),
-        field('Home', p, 'home', { hint: 'A few words, e.g. “Coastal cottage”.' }),
-        field('One-line summary', p, 'summary', { rows: 2, span: true, hint: 'The sentence under the project name at the top of its page.' }),
-        field('Photo credit', p, 'credit', { span: true, hint: 'E.g. “Architecture by … Photography by …”. Shown under the photos.' }),
-        field('Search description', p, 'description', { rows: 2, span: true, hint: 'What Google shows under the page title. One sentence; leave empty to use the summary.' }))),
-    writeupBlock(p),
-  );
+  const y = fdoc.defaultView.scrollY;
+  if (!p) { fmain.innerHTML = '<section class="pad"><div class="wrap"><h2>No projects yet.</h2><p>Open Projects at the top left to add one.</p></div></section>'; return; }
+  fmain.innerHTML = pageHTML(p);
+  if (!('contentEditable' in fdoc.body) || !supportsPlaintext()) {
+    fmain.querySelectorAll('[contenteditable]').forEach((el) => el.setAttribute('contenteditable', 'true'));
+  }
+  fmain.querySelectorAll('img').forEach((img) => img.addEventListener('error', () => {
+    const path = img.getAttribute('src');
+    if (S.raw && !img.dataset.fb && path && path.startsWith('/wp-content/')) { img.dataset.fb = 1; img.src = S.raw + path; }
+  }));
+  fdoc.defaultView.scrollTo(0, y);
 }
 
-/* ---------- photos ---------- */
-function photosBlock(p) {
-  const fileInput = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp,image/heic,image/*', multiple: true, hidden: true, onchange: (e) => { addFiles(p, e.target.files); e.target.value = ''; } });
-  const drop = h('div', { class: 'drop' },
-    h('span', null, 'Drag photos here, or'),
-    h('button', { class: 'btn small', type: 'button', onclick: () => fileInput.click() }, 'Choose photos'), fileInput);
-  drop.addEventListener('dragover', (e) => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); drop.classList.add('over'); } });
-  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', (e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); drop.classList.remove('over'); addFiles(p, e.dataTransfer.files); });
-
-  const grid = h('div', { class: 'gallery' }, ...p.gallery.map((g, i) => photoCard(p, g, i)));
-  const coverSrc = p.cover || (p.gallery.find((g) => g.src) || {}).src;
-  const cover = h('div', { class: 'cover' },
-    coverSrc ? imgEl(coverSrc, 'Cover photo') : h('span', { class: 'noimg' }),
-    h('div', null, h('span', { class: 'lab' }, 'Cover photo'),
-      h('p', null, coverSrc
-        ? 'Shown at the top of the project page and on its card. Press “Make cover” on any photo below to change it.'
-        : 'No cover yet. Add a photo below and it becomes the cover.')));
-  return h('section', { class: 'block' },
-    h('header', null, h('h3', null, 'Photos'), h('p', null, 'Drag to reorder. They appear on the page in this order, two to a row; “wide” fills the row.')),
-    cover, drop, grid,
-    p.gallery.length ? null : h('p', { class: 'hint' }, 'No photos yet.'));
+let plaintextOK = null;
+function supportsPlaintext() {
+  if (plaintextOK === null) { const d = fdoc.createElement('div'); d.contentEditable = 'plaintext-only'; plaintextOK = d.contentEditable === 'plaintext-only'; }
+  return plaintextOK;
 }
 
-let dragFrom = null;
-function photoCard(p, g, i) {
-  const cover = (p.cover || (p.gallery[0] && p.gallery[0].src)) === g.src;
-  const card = h('div', { class: 'ph' + (g.size ? ' ' + g.size : ''), draggable: g.src ? 'true' : 'false' },
-    h('div', { class: 'img' },
-      g.src || g.preview ? imgEl(g.src || g.preview, g.alt) : null,
-      cover ? h('span', { class: 'badge' }, 'Cover') : null,
-      h('span', { class: 'num' }, i + 1),
-      g.uploading ? h('div', { class: 'busy' }, 'Uploading…') : null,
-      g.failed ? h('div', { class: 'busy bad' }, g.failed) : null),
-    h('div', { class: 'body' },
-      h('textarea', { rows: 2, placeholder: 'Describe the photo for people who can’t see it, e.g. “Kitchen with a curved stone island”', 'aria-label': `Description for photo ${i + 1}`, value: g.alt, oninput: (e) => { g.alt = e.target.value; changed(); } }),
-      h('div', { class: 'row' },
-        h('select', { 'aria-label': `Size of photo ${i + 1}`, onchange: (e) => { g.size = e.target.value; changed(); renderProject(); } },
-          ...[['', 'Standard'], ['wide', 'Wide'], ['tall', 'Tall']].map(([v, t]) => h('option', { value: v, selected: g.size === v }, t))),
-        h('div', { class: 'grp' },
-          cover || !g.src ? null : h('button', { class: 'btn small quiet', type: 'button', onclick: () => { p.cover = g.src; changed(); render(); } }, 'Make cover'),
-          h('button', { class: 'ib', type: 'button', 'aria-label': 'Move earlier', disabled: i === 0, html: ICON.left, onclick: () => { move(p.gallery, i, i - 1); changed(); renderProject(); } }),
-          h('button', { class: 'ib', type: 'button', 'aria-label': 'Move later', disabled: i === p.gallery.length - 1, html: ICON.right, onclick: () => { move(p.gallery, i, i + 1); changed(); renderProject(); } }),
-          h('button', { class: 'ib', type: 'button', 'aria-label': `Remove photo ${i + 1}`, html: ICON.x, onclick: () => {
-            p.gallery.splice(i, 1);
-            if (p.cover === g.src) p.cover = '';
-            const left = p.gallery.filter((x) => x.src);
-            if (!left.length && p.visible) p.visible = false;
-            changed(); render();
-          } })))));
-  card.addEventListener('dragstart', (e) => { dragFrom = i; card.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); });
-  card.addEventListener('dragend', () => { dragFrom = null; card.classList.remove('dragging'); });
-  card.addEventListener('dragover', (e) => { if (dragFrom === null) return; e.preventDefault(); card.classList.add('target'); });
-  card.addEventListener('dragleave', () => card.classList.remove('target'));
-  card.addEventListener('drop', (e) => { if (dragFrom === null) return; e.preventDefault(); move(p.gallery, dragFrom, i); dragFrom = null; changed(); renderProject(); });
-  return card;
+const textOf = (el) => el.innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+
+function bindFrame() {
+  fdoc.addEventListener('input', (e) => {
+    const el = e.target, p = project();
+    if (!p) return;
+    if (el.dataset.f) {
+      p[el.dataset.f] = el.dataset.single !== undefined ? textOf(el).replace(/\s*\n\s*/g, ' ') : textOf(el);
+      if (!el.textContent.trim()) el.innerHTML = '';
+      if (el.dataset.f === 'scope' || el.dataset.f === 'suburb') {
+        fdoc.getElementById('tb-label').textContent = [p.scope, p.suburb].filter(Boolean).join(' · ');
+        el.closest('.cs-fact').classList.toggle('tb-fact-empty', !p[el.dataset.f]);
+      }
+      if (el.dataset.f === 'architect' || el.dataset.f === 'home') el.closest('.cs-fact').classList.toggle('tb-fact-empty', !p[el.dataset.f]);
+      if (el.dataset.f === 'title') { $('picker-title').textContent = p.title || 'Untitled project'; renderList(); }
+      changed();
+    } else if (el.dataset.k) {
+      const s = p.sections[+el.dataset.i];
+      s[el.dataset.k] = el.dataset.single !== undefined ? textOf(el).replace(/\s*\n\s*/g, ' ') : textOf(el);
+      if (!el.textContent.trim()) el.innerHTML = '';
+      changed();
+    } else if (el.dataset.alt !== undefined) {
+      p.gallery[+el.dataset.alt].alt = el.value;
+      changed();
+    }
+  });
+  fdoc.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.single !== undefined) { e.preventDefault(); e.target.blur(); }
+  });
+  fdoc.addEventListener('paste', (e) => {
+    const el = e.target.closest && e.target.closest('[contenteditable="true"]');
+    if (!el) return;
+    e.preventDefault();
+    fdoc.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  fdoc.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (btn) { e.preventDefault(); act(btn.dataset.act, btn.dataset.i == null ? null : +btn.dataset.i); return; }
+    if (e.target.closest('a')) e.preventDefault(); // the page is a picture of the site, not the site
+  });
+
+  // Reordering photos by dragging, and dropping new ones in from the desktop.
+  let from = null;
+  fdoc.addEventListener('dragstart', (e) => {
+    const ph = e.target.closest && e.target.closest('.tb-ph');
+    if (!ph || ph.getAttribute('draggable') !== 'true') return;
+    from = +ph.dataset.phI; ph.classList.add('drag');
+    e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(from));
+  });
+  fdoc.addEventListener('dragend', (e) => { from = null; fdoc.querySelectorAll('.drag,.target,.over').forEach((x) => x.classList.remove('drag', 'target', 'over')); });
+  fdoc.addEventListener('dragover', (e) => {
+    const files = [...(e.dataTransfer.types || [])].includes('Files');
+    const ph = e.target.closest && e.target.closest('.tb-ph');
+    const gal = e.target.closest && e.target.closest('#tb-gallery');
+    if (files && gal) { e.preventDefault(); gal.classList.add('over'); return; }
+    if (from !== null && ph) { e.preventDefault(); fdoc.querySelectorAll('.target').forEach((x) => x.classList.remove('target')); ph.classList.add('target'); }
+  });
+  fdoc.addEventListener('drop', (e) => {
+    const p = project(); if (!p) return;
+    const gal = e.target.closest && e.target.closest('#tb-gallery');
+    if (e.dataTransfer.files && e.dataTransfer.files.length && gal) { e.preventDefault(); gal.classList.remove('over'); addFiles(p, e.dataTransfer.files); return; }
+    const ph = e.target.closest && e.target.closest('.tb-ph');
+    if (from !== null && ph) { e.preventDefault(); move(p.gallery, from, +ph.dataset.phI); from = null; changed(); renderPage(); }
+  });
+}
+
+/* ================= actions ================= */
+let filePurpose = null;
+$('file').addEventListener('change', (e) => {
+  const p = project(); const files = e.target.files;
+  if (p && files.length) {
+    if (filePurpose && filePurpose.kind === 'replace') replaceFile(p, filePurpose.i, files[0]);
+    else if (filePurpose && filePurpose.kind === 'cover') coverFile(p, files[0]);
+    else addFiles(p, files);
+  }
+  e.target.value = ''; filePurpose = null;
+});
+function pick(purpose, multiple) { filePurpose = purpose; $('file').multiple = !!multiple; $('file').click(); }
+
+function act(name, i) {
+  const p = project(); if (!p) return;
+  const g = i == null ? null : p.gallery[i];
+  switch (name) {
+    case 'sec-add': p.sections.push({ heading: '', body: '' }); break;
+    case 'sec-up': move(p.sections, i, i - 1); break;
+    case 'sec-down': move(p.sections, i, i + 1); break;
+    case 'sec-del':
+      if ((p.sections[i].heading || p.sections[i].body) && !confirm('Remove this section and its text?')) return;
+      p.sections.splice(i, 1); break;
+    case 'add-photos': return pick({ kind: 'add' }, true);
+    case 'cover-upload': return pick({ kind: 'cover' }, false);
+    case 'ph-replace': return pick({ kind: 'replace', i }, false);
+    case 'ph-cover': p.cover = g.src; break;
+    case 'ph-size': g.size = NEXT_SIZE[g.size || '']; break;
+    case 'ph-left': move(p.gallery, i, i - 1); break;
+    case 'ph-right': move(p.gallery, i, i + 1); break;
+    case 'ph-del':
+      p.gallery.splice(i, 1);
+      if (p.cover === g.src) p.cover = '';
+      if (!coverOf(p) && p.visible) p.visible = false;
+      break;
+    default: return;
+  }
+  changed(); render();
 }
 
 async function resize(file) {
@@ -421,119 +491,169 @@ async function resize(file) {
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
   catch { throw new Error('This browser can’t read that file. Save it as a JPEG and try again.'); }
   const scale = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * scale), hgt = Math.round(bmp.height * scale);
-  const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = hgt;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, hgt);
-  ctx.drawImage(bmp, 0, 0, w, hgt);
+  const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(bmp, 0, 0, w, h);
   for (const q of [0.85, 0.75, 0.65]) {
     const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', q));
     if (blob && blob.size < 3_000_000) return blob;
   }
   throw new Error('That photo is too large to upload.');
 }
+const toBase64 = (blob) => new Promise((resolve, reject) => { const fr = new FileReader(); fr.onload = () => resolve(String(fr.result).split(',')[1]); fr.onerror = () => reject(new Error('Couldn’t read the photo.')); fr.readAsDataURL(blob); });
 
-const toBase64 = (blob) => new Promise((resolve, reject) => {
-  const fr = new FileReader();
-  fr.onload = () => resolve(String(fr.result).split(',')[1]);
-  fr.onerror = () => reject(new Error('Couldn’t read the photo.'));
-  fr.readAsDataURL(blob);
-});
+async function uploadOne(p, file, preview) {
+  if (S.readOnly) throw new Error('Saving isn’t connected yet.');
+  const blob = await resize(file);
+  const res = await api('POST', { action: 'upload', slug: p.slug, name: file.name, type: 'image/jpeg', data: await toBase64(blob) });
+  S.uploads[res.path] = res.blob; S.previews[res.path] = preview;
+  return res.path;
+}
+const isImage = (f) => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name);
+
+function track(promise, p, g) {
+  S.busy++; renderStatus();
+  promise.catch((err) => {
+    g.uploading = false; g.failed = err.message;
+    setTimeout(() => { const k = p.gallery.indexOf(g); if (k >= 0 && !g.src) { p.gallery.splice(k, 1); renderPage(); } }, 6000);
+  }).finally(() => { S.busy--; if (project() === p) renderPage(); renderList(); renderStatus(); });
+}
 
 function addFiles(p, files) {
-  for (const file of [...files]) {
-    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic)$/i.test(file.name)) continue;
+  for (const file of [...files].filter(isImage)) {
     const g = { src: '', alt: '', size: '', uploading: true, preview: URL.createObjectURL(file) };
     p.gallery.push(g);
-    state.busy++;
-    (async () => {
-      try {
-        const blob = await resize(file);
-        const res = await api('POST', { action: 'upload', slug: p.slug, name: file.name, type: 'image/jpeg', data: await toBase64(blob) });
-        state.uploads[res.path] = res.blob;
-        state.previews[res.path] = g.preview;
-        g.src = res.path;
-        delete g.uploading; delete g.preview;
-      } catch (err) {
-        g.uploading = false; g.failed = err.message;
-        setTimeout(() => { const k = p.gallery.indexOf(g); if (k >= 0 && !g.src) { p.gallery.splice(k, 1); renderProject(); renderPub(); } }, 6000);
-      } finally {
-        state.busy--; if (project() === p) renderProject(); renderList(); renderPub();
-      }
-    })();
+    track(uploadOne(p, file, g.preview).then((path) => { g.src = path; delete g.uploading; delete g.preview; changed(); }), p, g);
   }
-  renderProject(); renderPub();
+  renderPage();
+}
+function replaceFile(p, i, file) {
+  const old = p.gallery[i]; if (!old || !isImage(file)) return;
+  const g = { src: '', alt: old.alt, size: old.size, uploading: true, preview: URL.createObjectURL(file) };
+  p.gallery.splice(i, 1, g);
+  const wasCover = p.cover === old.src;
+  track(uploadOne(p, file, g.preview).then((path) => { g.src = path; delete g.uploading; delete g.preview; if (wasCover) p.cover = path; changed(); })
+    .catch((err) => { const k = p.gallery.indexOf(g); if (k >= 0) p.gallery.splice(k, 1, old); throw err; }), p, g);
+  renderPage();
+}
+function coverFile(p, file) {
+  if (!isImage(file)) return;
+  const preview = URL.createObjectURL(file);
+  const before = p.cover;
+  const hero = fmain.querySelector('.phero-img');
+  hero.innerHTML = `<img src="${esc(preview)}" alt="">`;
+  S.busy++; renderStatus();
+  uploadOne(p, file, preview).then((path) => { p.cover = path; changed(); })
+    .catch((err) => { p.cover = before; S.error = err.message; })
+    .finally(() => { S.busy--; render(); });
 }
 
-/* ---------- write-up ---------- */
-function writeupBlock(p) {
-  return h('section', { class: 'block' },
-    h('header', null, h('h3', null, 'Write-up'), h('p', null, 'Each section has a heading and its text. Leave a blank line between paragraphs.')),
-    ...p.sections.map((s, i) => h('div', { class: 'sec' },
-      h('div', { class: 'row' },
-        h('input', { type: 'text', value: s.heading, placeholder: 'Heading, e.g. The brief', 'aria-label': `Heading ${i + 1}`, oninput: (e) => { s.heading = e.target.value; changed(); } }),
-        h('button', { class: 'ib', type: 'button', 'aria-label': 'Move section up', disabled: i === 0, html: ICON.up, onclick: () => { move(p.sections, i, i - 1); changed(); renderProject(); } }),
-        h('button', { class: 'ib', type: 'button', 'aria-label': 'Move section down', disabled: i === p.sections.length - 1, html: ICON.down, onclick: () => { move(p.sections, i, i + 1); changed(); renderProject(); } }),
-        h('button', { class: 'ib', type: 'button', 'aria-label': `Remove section ${i + 1}`, html: ICON.x, onclick: () => { p.sections.splice(i, 1); changed(); renderProject(); } })),
-      h('textarea', { rows: 5, value: s.body, 'aria-label': `Text for section ${i + 1}`, oninput: (e) => { s.body = e.target.value; changed(); } }))),
-    h('button', { class: 'btn small', type: 'button', onclick: () => { p.sections.push({ heading: '', body: '' }); changed(); renderProject(); } }, '+ Add a section'));
+/* ================= projects drawer ================= */
+function closeDrawers() { $('projects').hidden = true; $('settings').hidden = true; $('scrim').hidden = true; $('confirm').hidden = true; }
+$('scrim').addEventListener('click', closeDrawers);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawers(); });
+$('picker').addEventListener('click', () => { const open = $('projects').hidden; closeDrawers(); if (open) { renderList(); $('projects').hidden = false; $('scrim').hidden = false; } });
+$('settings-btn').addEventListener('click', () => { const open = $('settings').hidden; closeDrawers(); if (open) { renderSettings(); $('settings').hidden = false; $('scrim').hidden = false; } });
+
+function renderList() {
+  const ul = $('plist'); ul.textContent = '';
+  S.projects.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'pitem' + (p.slug === S.current ? ' on' : '');
+    const cover = coverOf(p);
+    li.innerHTML = `${cover ? `<img src="${esc(src(cover))}" alt="">` : '<span class="noimg"></span>'}
+      <div><b>${esc(p.title || 'Untitled project')}</b><small>${esc(p.suburb || '—')}${p.visible ? '' : '<span class="pill">Hidden</span>'}</small></div>
+      <div class="moves"><button class="mv" type="button" data-m="-1" aria-label="Move up"${i === 0 ? ' disabled' : ''}>${SVG.up}</button><button class="mv" type="button" data-m="1" aria-label="Move down"${i === S.projects.length - 1 ? ' disabled' : ''}>${SVG.down}</button></div>`;
+    li.addEventListener('click', (e) => {
+      const m = e.target.closest('[data-m]');
+      if (m) { e.stopPropagation(); move(S.projects, i, i + +m.dataset.m); changed(); renderList(); renderPage(); return; }
+      S.current = p.slug; history.replaceState(null, '', '#' + p.slug); closeDrawers(); render(); fdoc.defaultView.scrollTo(0, 0);
+    });
+    ul.append(li);
+  });
 }
 
-/* ---------- add a project ---------- */
 $('add').addEventListener('click', () => {
   const name = (prompt('Name of the new project, e.g. “Hilltop Residence”') || '').trim();
   if (!name) return;
-  let base = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'project';
+  const base = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'project';
   let slug = base, n = 2;
-  while (state.projects.some((p) => p.slug === slug)) slug = `${base}-${n++}`;
-  state.projects.push(normalise({ slug, title: name, visible: false, sections: [{ heading: 'The brief' }, { heading: 'The build' }] }));
-  state.current = slug; changed(); render(); window.scrollTo(0, 0);
+  while (S.projects.some((p) => p.slug === slug)) slug = `${base}-${n++}`;
+  S.projects.push(normalise({ slug, title: name, visible: false, sections: [{ heading: 'The brief' }, { heading: 'The build' }] }));
+  S.current = slug; history.replaceState(null, '', '#' + slug);
+  closeDrawers(); changed(); render(); fdoc.defaultView.scrollTo(0, 0);
 });
 
-/* ---------- publish ---------- */
-function changed() { state.error = ''; renderPub(); }
+/* ================= settings drawer ================= */
+function renderSettings() {
+  const p = project(); if (!p) return;
+  $('settings-url').textContent = `templetonbuilt.com.au/projects/${p.slug}`;
+  $('desc').value = p.description;
+  $('live-link').href = `/projects/${p.slug}`;
+}
+$('desc').addEventListener('input', (e) => { const p = project(); if (p) { p.description = e.target.value; changed(); } });
+$('delete').addEventListener('click', () => { $('confirm').hidden = false; });
+$('keep').addEventListener('click', () => { $('confirm').hidden = true; });
+$('really-delete').addEventListener('click', () => {
+  S.projects = S.projects.filter((x) => x.slug !== S.current);
+  S.current = S.projects[0] ? S.projects[0].slug : null;
+  closeDrawers(); changed(); render();
+});
 
-function renderPub() {
-  const d = dirty();
-  const dot = $('pub-dot'), text = $('pub-text');
+$('visible').addEventListener('change', (e) => {
+  const p = project(); if (!p) return;
+  if (e.target.checked && !coverOf(p)) { e.target.checked = false; alert('Add at least one photo first.'); return; }
+  p.visible = e.target.checked; changed(); render();
+});
+
+/* ================= publish ================= */
+function changed() { S.error = S.readOnly ? S.error : ''; S.justPublished = false; renderStatus(); }
+
+function renderStatus() {
+  const d = dirty(), dot = $('dot'), text = $('status');
   dot.className = 'dot';
-  if (state.publishing) { dot.classList.add('busy'); text.textContent = 'Publishing…'; }
-  else if (state.busy) { dot.classList.add('busy'); text.textContent = `Uploading ${state.busy} photo${state.busy > 1 ? 's' : ''}…`; }
-  else if (state.error) { dot.classList.add('bad'); text.textContent = state.error; }
-  else if (d) { dot.classList.add('dirty'); text.textContent = 'You have changes that aren’t on the website yet.'; }
-  else if (state.justPublished) { text.textContent = 'Published. It’ll be live on the website in about a minute.'; }
+  if (S.publishing) { dot.classList.add('busy'); text.textContent = 'Publishing…'; }
+  else if (S.busy) { dot.classList.add('busy'); text.textContent = `Uploading ${S.busy} photo${S.busy > 1 ? 's' : ''}…`; }
+  else if (S.error) { dot.classList.add('bad'); text.textContent = S.error; }
+  else if (d) { dot.classList.add('dirty'); text.textContent = 'Changes not published yet'; }
+  else if (S.justPublished) { text.textContent = 'Published. Live in about a minute.'; }
   else { text.textContent = 'Everything is published.'; }
-  $('publish').disabled = !d || state.busy > 0 || state.publishing;
-  $('discard').hidden = !d || state.publishing;
+  text.title = text.textContent;
+  $('publish').disabled = S.readOnly || !d || S.busy > 0 || S.publishing;
+  $('discard').hidden = !d || S.publishing;
+}
+
+function render() {
+  const p = project();
+  $('picker-title').textContent = p ? (p.title || 'Untitled project') : 'Projects';
+  $('visible').checked = !!(p && p.visible);
+  $('vis-text').textContent = p && !p.visible ? 'Hidden from website' : 'On website';
+  $('visible').disabled = !p;
+  renderPage(); renderList(); renderStatus();
 }
 
 $('publish').addEventListener('click', async () => {
-  const bad = state.projects.find((p) => !p.title.trim());
-  if (bad) { state.error = 'Every project needs a name before publishing.'; state.current = bad.slug; render(); return; }
-  state.publishing = true; state.error = ''; renderPub();
+  const bad = S.projects.find((p) => !p.title.trim());
+  if (bad) { S.error = 'Every project needs a name.'; S.current = bad.slug; render(); return; }
+  S.publishing = true; S.error = ''; renderStatus();
   try {
-    const clean = state.projects.map((p) => ({ ...p, gallery: p.gallery.filter((g) => g.src).map(({ src, alt, size }) => ({ src, alt, size })) }));
-    const res = await api('POST', { action: 'publish', baseSha: state.sha, projects: clean, uploads: Object.entries(state.uploads).map(([path, blob]) => ({ path, blob })) });
-    state.sha = res.sha; state.uploads = {};
-    state.projects = clean.map(normalise);
-    state.saved = JSON.stringify(state.projects);
-    state.justPublished = true;
-  } catch (err) {
-    state.error = err.message;
-  } finally {
-    state.publishing = false; render();
-  }
+    const clean = S.projects.map((p) => ({ ...p, gallery: p.gallery.filter((g) => g.src).map(({ src, alt, size }) => ({ src, alt, size })) }));
+    const res = await api('POST', { action: 'publish', baseSha: S.sha, projects: clean, uploads: Object.entries(S.uploads).map(([path, blob]) => ({ path, blob })) });
+    S.sha = res.sha; S.uploads = {};
+    S.projects = clean.map(normalise); S.saved = JSON.stringify(S.projects);
+    S.justPublished = true;
+  } catch (err) { S.error = err.message; }
+  finally { S.publishing = false; render(); }
 });
 
 $('discard').addEventListener('click', () => {
   if (!confirm('Throw away your unpublished changes?')) return;
-  state.projects = JSON.parse(state.saved);
-  if (!state.projects.some((p) => p.slug === state.current)) state.current = state.projects[0] ? state.projects[0].slug : null;
-  state.error = ''; render();
+  S.projects = JSON.parse(S.saved);
+  if (!S.projects.some((p) => p.slug === S.current)) S.current = S.projects[0] ? S.projects[0].slug : null;
+  S.error = S.readOnly ? S.error : ''; render();
 });
 
-window.addEventListener('beforeunload', (e) => { if (dirty() || state.busy) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if (!S.readOnly && (dirty() || S.busy)) { e.preventDefault(); e.returnValue = ''; } });
 
 load();
 }
