@@ -8,7 +8,7 @@
  *
  * Required environment variables (Vercel → Settings → Environment Variables):
  *   RESEND_API_KEY   API key from resend.com
- *   ENQUIRY_TO       where enquiries are delivered, e.g. info@templetonbuilt.com.au
+ *   ENQUIRY_TO       where enquiries are delivered, e.g. paul@templetonbuilt.com.au
  *                    (comma-separated for several recipients)
  *   ENQUIRY_FROM     verified sender, e.g. "Templeton Built Website <site@templetonbuilt.com.au>"
  *
@@ -31,7 +31,7 @@ const { tokenProblem, spamReasons } = require('./_spam.js');
 const { bookingFor, internalSubject, sendConfirmation } = require('./_booking.js');
 
 const PHONE = '1800 955 111';
-const FALLBACK_EMAIL = 'info@templetonbuilt.com.au';
+const FALLBACK_EMAIL = 'paul@templetonbuilt.com.au';
 
 // Field order and labels for the email body. Anything not listed here is
 // appended afterwards, so a new form field still comes through.
